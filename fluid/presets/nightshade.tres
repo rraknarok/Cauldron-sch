@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FluidState" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://fluid/fluid_state.gd" id="1"]
+
+[resource]
+resource_name = "Nightshade"
+script = ExtResource("1")
+deep_color = Color(0.038, 0.017, 0.14, 1)
+body_color = Color(0.34, 0.18, 0.74, 1)
+crest_color = Color(0.74, 0.81, 1, 1)
+flow = Vector2(0.04, 0.16)
+swirl = 0.65
+turbulence = 0.25
+viscosity = 0.66
+distortion = 0.33
+luminosity = 1.16

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FluidState" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://fluid/fluid_state.gd" id="1"]
+
+[resource]
+resource_name = "Ember"
+script = ExtResource("1")
+deep_color = Color(0.12, 0.019, 0.035, 1)
+body_color = Color(0.77, 0.16, 0.066, 1)
+crest_color = Color(1, 0.81, 0.42, 1)
+flow = Vector2(-0.16, 0.11)
+swirl = -1.15
+turbulence = 0.76
+viscosity = 0.2
+distortion = 0.68
+luminosity = 1.35

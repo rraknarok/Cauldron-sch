@@ -1,0 +1,36 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://fluid/fluid_controller.gd" id="1"]
+[ext_resource type="Script" path="res://fluid/fluid_surface.gd" id="2"]
+[ext_resource type="Shader" path="res://cauldron/vessel.gdshader" id="3"]
+[ext_resource type="Shader" path="res://fluid/fluid.gdshader" id="4"]
+[ext_resource type="Resource" path="res://fluid/presets/verdigris.tres" id="5"]
+
+[sub_resource type="ShaderMaterial" id="Vessel"]
+shader = ExtResource("3")
+
+[sub_resource type="ShaderMaterial" id="Liquid"]
+shader = ExtResource("4")
+
+[node name="Cauldron" type="Node2D"]
+
+[node name="FluidController" type="Node" parent="."]
+script = ExtResource("1")
+initial_state = ExtResource("5")
+
+[node name="Vessel" type="ColorRect" parent="."]
+material = SubResource("Vessel")
+offset_left = -360.0
+offset_right = 360.0
+offset_bottom = 460.0
+mouse_filter = 2
+
+[node name="FluidSurface" type="ColorRect" parent="." node_paths=PackedStringArray("controller")]
+material = SubResource("Liquid")
+offset_left = -232.0
+offset_top = 77.0
+offset_right = 232.0
+offset_bottom = 216.0
+mouse_filter = 2
+script = ExtResource("2")
+controller = NodePath("../FluidController")
