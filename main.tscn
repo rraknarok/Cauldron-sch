@@ -1,0 +1,52 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://cauldron/cauldron.tscn" id="1"]
+[ext_resource type="Script" path="res://demo/demo.gd" id="2"]
+[ext_resource type="Shader" path="res://demo/stage.gdshader" id="3"]
+[ext_resource type="Resource" path="res://fluid/presets/verdigris.tres" id="4"]
+[ext_resource type="Resource" path="res://fluid/presets/ember.tres" id="5"]
+[ext_resource type="Resource" path="res://fluid/presets/nightshade.tres" id="6"]
+[ext_resource type="Script" path="res://fluid/fluid_state.gd" id="7"]
+
+[sub_resource type="ShaderMaterial" id="Stage"]
+shader = ExtResource("3")
+
+[node name="CauldronDemo" type="Node2D"]
+script = ExtResource("2")
+presets = Array[ExtResource("7")]([ExtResource("4"), ExtResource("5"), ExtResource("6")])
+
+[node name="Backdrop" type="ColorRect" parent="."]
+material = SubResource("Stage")
+offset_right = 960.0
+offset_bottom = 680.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="."]
+offset_top = 57.0
+offset_right = 960.0
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(0.88, 0.95, 0.88, 1)
+theme_override_font_sizes/font_size = 48
+text = "Cauldron"
+horizontal_alignment = 1
+
+[node name="Cauldron" parent="." instance=ExtResource("1")]
+position = Vector2(480, 158)
+
+[node name="Controls" type="VBoxContainer" parent="."]
+offset_left = 245.0
+offset_top = 575.0
+offset_right = 715.0
+offset_bottom = 647.0
+theme_override_constants/separation = 10
+
+[node name="Caption" type="Label" parent="Controls"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.61, 0.73, 0.67, 1)
+theme_override_font_sizes/font_size = 16
+text = "Fluid presets"
+horizontal_alignment = 1
+
+[node name="Presets" type="HBoxContainer" parent="Controls"]
+layout_mode = 2
+theme_override_constants/separation = 12
